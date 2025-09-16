@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white rounded-lg shadow-md p-6">
+    <h2 class="text-2xl font-bold text-center mb-6">Absensi</h2>
+    
+    <div id="scanner-section" class="mb-6">
+        <div class="relative">
+            <video id="qr-video" class="w-full h-64 bg-gray-200 rounded-lg"></video>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="border-2 border-dashed border-blue-500 w-48 h-48"></div>
+            </div>
+        </div>
+        <p class="text-center mt-2 text-gray-600">Arahkan kamera ke QR code pada kartu pelajar</p>
+    </div>
+    
+    <div id="result-section" class="hidden mb-6">
+        <div class="bg-gray-100 p-4 rounded-lg">
+            <h3 class="font-semibold mb-2">Data Siswa</h3>
+            <div id="student-data" class="mb-4">
+                <p><span class="font-semibold">ID:</span> <span id="student-id"></span></p>
+                <p><span class="font-semibold">Nama:</span> <span id="student-name"></span></p>
+                <p><span class="font-semibold">Kelas:</span> <span id="student-class"></span></p>
+                <p><span class="font-semibold">Jurusan:</span> <span id="student-major"></span></p>
+            </div>
+            <div class="flex space-x-2">
+                <button id="btn-masuk" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Absen Masuk</button>
+                <button id="btn-pulang" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Absen Pulang</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="status-message" class="hidden p-4 rounded-lg mb-4"></div>
+    
+    <div class="text-center text-gray-500 mt-6">
+        <p>Sistem absensi SMK Negeri 1 Air Putih</p>
+        <p>Wajib berada di lingkungan sekolah untuk melakukan absensi</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="{{ url_for('static', filename='js/absensi.js') }}"></script>
+{% endblock %}

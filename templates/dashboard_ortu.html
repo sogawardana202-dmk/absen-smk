@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold">Dashboard Orang Tua</h1>
+    <p class="text-gray-600">Monitoring kehadiran {{ anak.nama }}</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-green-100 text-green-600">
+                <i class="fas fa-user-check text-xl"></i>
+            </div>
+            <div class="ml-4">
+                <h2 class="text-gray-600">Hadir</h2>
+                <p class="text-2xl font-bold">{{ hadir }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                <i class="fas fa-bed text-xl"></i>
+            </div>
+            <div class="ml-4">
+                <h2 class="text-gray-600">Sakit</h2>
+                <p class="text-2xl font-bold">{{ sakit }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-red-100 text-red-600">
+                <i class="fas fa-user-times text-xl"></i>
+            </div>
+            <div class="ml-4">
+                <h2 class="text-gray-600">Alpha</h2>
+                <p class="text-2xl font-bold">{{ alpha }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold mb-4">Statistik Kehadiran Bulan Ini</h3>
+        
+        <div class="mb-4">
+            <div class="flex justify-between mb-1">
+                <span>Hadir: {{ "%.1f"|format(persen_hadir) }}%</span>
+                <span>{{ hadir }}/{{ hadir + sakit + alpha }}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-600 h-2 rounded-full" style="width: {{ persen_hadir }}%"></div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <div class="flex justify-between mb-1">
+                <span>Sakit: {{ "%.1f"|format(persen_sakit) }}%</span>
+                <span>{{ sakit }}/{{ hadir + sakit + alpha }}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-yellow-600 h-2 rounded-full" style="width: {{ persen_sakit }}%"></div>
+            </div>
+        </div>
+        
+        <div>
+            <div class="flex justify-between mb-1">
+                <span>Alpha: {{ "%.1f"|format(persen_alpha) }}%</span>
+                <span>{{ alpha }}/{{ hadir + sakit + alpha }}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-red-600 h-2 rounded-full" style="width: {{ persen_alpha }}%"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold mb-4">Data Siswa</h3>
+        <div class="space-y-2">
+            <p><span class="font-semibold">Nama:</span> {{ anak.nama }}</p>
+            <p><span class="font-semibold">Kelas:</span> {{ anak.kelas }}</p>
+            <p><span class="font-semibold">Jurusan:</span> {{ anak.jurusan }}</p>
+            <p><span class="font-semibold">ID Siswa:</span> {{ anak.id }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+    <h3 class="text-lg font-semibold mb-4">Riwayat Absensi Terbaru</h3>
+    
+    {% if absensi_anak %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white">
+            <thead>
+                <tr>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jam Masuk</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jam Pulang</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for absen in absensi_anak %}
+                <tr class="hover:bg-gray-50">
+                    <td class="py-2 px-4 border-b border-gray-200">{{ absen.tanggal.strftime('%d/%m/%Y') }}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">
+                        <span class="px-2 py-1 text-xs rounded-full 
+                            {% if absen.status == 'hadir' %}bg-green-100 text-green-800
+                            {% elif absen.status == 'sakit' %}bg-yellow-100 text-yellow-800
+                            {% else %}bg-red-100 text-red-800{% endif %}">
+                            {{ absen.status|title }}
+                        </span>
+                    </td>
+                    <td class="py-2 px-4 border-b border-gray-200">
+                        {% if absen.jam_masuk %}
+                            {{ absen.jam_masuk.strftime('%H:%M') }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td class="py-2 px-4 border-b border-gray-200">
+                        {% if absen.jam_pulang %}
+                            {{ absen.jam_pulang.strftime('%H:%M') }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-gray-500 text-center py-4">Belum ada data absensi.</p>
+    {% endif %}
+</div>
+{% endblock %}

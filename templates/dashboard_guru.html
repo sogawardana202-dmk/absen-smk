@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold">Dashboard Guru - {{ guru.nama }}</h1>
+    <p class="text-gray-600">{{ guru.mata_pelajaran }}</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold mb-4">Statistik Kehadiran Bulan Ini</h3>
+        
+        <div class="mb-4">
+            <div class="flex justify-between mb-1">
+                <span>Hadir: {{ "%.1f"|format(persen_hadir) }}%</span>
+                <span>{{ hadir }}/20</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-600 h-2 rounded-full" style="width: {{ persen_hadir }}%"></div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <div class="flex justify-between mb-1">
+                <span>Alpha: {{ "%.1f"|format(persen_alpha) }}%</span>
+                <span>{{ alpha }}/20</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-red-600 h-2 rounded-full" style="width: {{ persen_alpha }}%"></div>
+            </div>
+        </div>
+        
+        {% if alpha_warning %}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4">
+            <strong class="font-bold">Peringatan!</strong>
+            <span class="block sm:inline"> Alpha Anda sudah melebihi 3 hari dalam semester ini.</span>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold mb-4">Menu Guru</h3>
+        <div class="grid grid-cols-2 gap-4">
+            <a href="{{ url_for('absensi') }}" class="p-4 bg-blue-100 rounded-lg text-center hover:bg-blue-200 transition">
+                <i class="fas fa-qrcode text-2xl text-blue-600 mb-2"></i>
+                <p>Absensi Guru</p>
+            </a>
+            <a href="#" class="p-4 bg-green-100 rounded-lg text-center hover:bg-green-200 transition">
+                <i class="fas fa-clipboard-list text-2xl text-green-600 mb-2"></i>
+                <p>Lihat Absensi Siswa</p>
+            </a>
+            <a href="#" class="p-4 bg-purple-100 rounded-lg text-center hover:bg-purple-200 transition">
+                <i class="fas fa-chart-bar text-2xl text-purple-600 mb-2"></i>
+                <p>Laporan Kehadiran</p>
+            </a>
+            <a href="#" class="p-4 bg-yellow-100 rounded-lg text-center hover:bg-yellow-200 transition">
+                <i class="fas fa-cog text-2xl text-yellow-600 mb-2"></i>
+                <p>Pengaturan</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 mb-8">
+    <h3 class="text-lg font-semibold mb-4">Riwayat Absensi Terbaru</h3>
+    
+    {% if absensi_guru %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white">
+            <thead>
+                <tr>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelas</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mata Pelajaran</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jam Masuk</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for absen in absensi_guru %}
+                <tr class="hover:bg-gray-50">
+                    <td class="py-2 px-4 border-b border-gray-200">{{ absen.tanggal.strftime('%d/%m/%Y') }}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">{{ absen.kelas }}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">{{ absen.mata_pelajaran }}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">{{ absen.jam_masuk.strftime('%H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-gray-500 text-center py-4">Belum ada data absensi.</p>
+    {% endif %}
+</div>
+{% endblock %}
